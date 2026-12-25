@@ -1,0 +1,5 @@
+description: この半分の電源を切る
+
+compatible: "conductor,behavior-power-off"
+
+include: zero_param.yaml

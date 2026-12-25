@@ -1,0 +1,5 @@
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: pite1222/zmk/.github/workflows/build-user-config.yml@b8872a2955924dce7db024d7494b260b253311c9

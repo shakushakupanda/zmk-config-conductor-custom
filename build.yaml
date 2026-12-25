@@ -1,0 +1,13 @@
+---
+include:
+  - board: xiao_ble//zmk
+    shield: conductor_R
+    snippet: studio-rpc-usb-uart
+    artifact-name: R_conductor_custom
+  - board: xiao_ble//zmk
+    shield: conductor_L
+    artifact-name: L_conductor_custom
+  # 設定とペアリングを消す(左右共通)
+  - board: xiao_ble//zmk
+    shield: settings_reset
+    artifact-name: reset_conductor_custom

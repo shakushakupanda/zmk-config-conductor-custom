@@ -1,0 +1,5 @@
+description: Studio から編集できるマクロ
+
+compatible: "conductor,behavior-user-macro"
+
+include: one_param.yaml

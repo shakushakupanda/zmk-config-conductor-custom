@@ -1,0 +1,5 @@
+config SHIELD_CONDUCTOR_R
+    def_bool $(shields_list_contains,conductor_R)
+
+config SHIELD_CONDUCTOR_L
+    def_bool $(shields_list_contains,conductor_L)

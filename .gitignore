@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+/build/
+/.west/
+/modules/
+/optional/
+/zmk/
+/zmk-pmw3610-driver/
+*.uf2

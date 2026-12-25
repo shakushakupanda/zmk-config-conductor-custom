@@ -1,0 +1,43 @@
+config CONDUCTOR_LEDS
+    bool "充電中、低残量、レイヤーをLEDで表示する"
+    default y
+    depends on DT_HAS_CONDUCTOR_CHARGE_STATUS_ENABLED
+    select GPIO
+
+config CONDUCTOR_LOW_BATTERY_PERCENT
+    int "赤く点滅させる電池残量(%)"
+    default 10
+    depends on CONDUCTOR_LEDS
+
+config CONDUCTOR_LAYER_COLOR
+    bool "レイヤーごとのLED色を保存し、左手に送る"
+    default y
+    depends on ZMK_SPLIT_ROLE_CENTRAL && ZMK_SPLIT_PERIPHERAL_LAYER_STATE && ZMK_STUDIO_RPC
+
+config CONDUCTOR_USER_MACRO
+    bool "Studio から編集できるマクロ"
+    default y
+    depends on DT_HAS_CONDUCTOR_BEHAVIOR_USER_MACRO_ENABLED && ZMK_STUDIO_RPC
+
+config CONDUCTOR_MACRO_SLOTS
+    int "マクロの数"
+    default 16
+    depends on CONDUCTOR_USER_MACRO
+
+config CONDUCTOR_POWER_OFF
+    bool "左右の電源を切るビヘイビア"
+    default y
+    depends on DT_HAS_CONDUCTOR_BEHAVIOR_POWER_OFF_ENABLED && HAS_POWEROFF
+    select POWEROFF
+    select PM_DEVICE
+    select ZMK_PM_DEVICE_SUSPEND_RESUME
+
+config CONDUCTOR_AUTO_SLEEP
+    bool "無操作が続いたら左右の電源を切る(時間は Studio から変更)"
+    default y
+    depends on CONDUCTOR_POWER_OFF && ZMK_STUDIO_RPC
+
+config CONDUCTOR_SLEEP_DEFAULT_MS
+    int "電源を切るまでの初期値(ミリ秒、0 で切らない)"
+    default 1800000
+    depends on CONDUCTOR_AUTO_SLEEP

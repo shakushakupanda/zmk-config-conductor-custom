@@ -1,0 +1,8 @@
+description: 充電ICの充電状態出力
+
+compatible: "conductor,charge-status"
+
+properties:
+  gpios:
+    type: phandle-array
+    required: true

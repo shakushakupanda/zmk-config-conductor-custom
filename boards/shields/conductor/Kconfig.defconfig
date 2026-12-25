@@ -1,0 +1,16 @@
+if SHIELD_CONDUCTOR_R
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_CONDUCTOR_R || SHIELD_CONDUCTOR_L
+
+config ZMK_KEYBOARD_NAME
+    default "conductor"
+
+config ZMK_SPLIT
+    default y
+
+endif

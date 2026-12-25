@@ -1,0 +1,23 @@
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: pite1222
+      url-base: https://github.com/pite1222
+  projects:
+    # conductor 向け ZMK フォーク release/conductor-1.1.0
+    - name: zmk
+      remote: pite1222
+      revision: b8872a2955924dce7db024d7494b260b253311c9
+      import: app/west.yml
+    # Studio RPC 定義 release/conductor-1.1.0
+    - name: zmk-studio-messages
+      remote: pite1222
+      revision: 6f0d9743132515004ad2eaebd563690c581b0993
+      path: modules/msgs/zmk-studio-messages
+    # PMW3610 ドライバ release/conductor-1.0.9（センサー単独リセットからの復帰対応）
+    - name: zmk-pmw3610-driver
+      remote: pite1222
+      revision: 693f320ad5a24691e98adf67acf6bc264776cc35
+  self:
+    path: config
